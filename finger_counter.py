@@ -3,7 +3,6 @@ import mediapipe as mp
 import os
 import urllib.request
 
-# Download model if not exists
 model_path = "hand_landmarker.task"
 if not os.path.exists(model_path):
     print("Downloading hand model... please wait")
@@ -13,7 +12,6 @@ if not os.path.exists(model_path):
     )
     print("Download done!")
 
-# Fingertip IDs
 tip_ids = [4, 8, 12, 16, 20]
 
 from mediapipe.tasks import python
@@ -42,16 +40,13 @@ while True:
             lm = hand_landmarks
             h, w, _ = frame.shape
 
-            # Draw dots on hand
             for landmark in lm:
                 cx, cy = int(landmark.x * w), int(landmark.y * h)
                 cv2.circle(frame, (cx, cy), 6, (0, 255, 0), -1)
 
-            # Thumb
             if lm[4].x < lm[3].x:
                 finger_count += 1
 
-            # Other 4 fingers
             for tip in tip_ids[1:]:
                 if lm[tip].y < lm[tip - 2].y:
                     finger_count += 1
